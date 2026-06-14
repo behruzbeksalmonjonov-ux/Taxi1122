@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Taxi 1122</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{
+  --bg:#0a0f1a;--surf:#111827;--card:#1a2235;--border:#1e2d40;--border2:#253548;
+  --p1:#f59e0b;--p2:#fbbf24;--p3:#fcd34d;
+  --g1:linear-gradient(135deg,#f59e0b,#ef4444);
+  --g2:linear-gradient(135deg,#f59e0b,#fbbf24);
+  --blue:#3b82f6;--green:#10b981;--red:#ef4444;
+  --text:#f1f5f9;--muted:#64748b;--muted2:#1e293b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;overflow-x:hidden;position:relative;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(245,158,11,0.1) 0%,transparent 60%);pointer-events:none;z-index:0;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;position:relative;z-index:1;flex-direction:column;}
+.page.on{display:flex;}
+
+/* ===== SPLASH ===== */
+#splashPage{align-items:center;justify-content:center;background:var(--bg);}
+.splash-logo{text-align:center;}
+.splash-icon{width:100px;height:100px;border-radius:28px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 20px;box-shadow:0 0 0 16px rgba(245,158,11,0.08),0 0 0 32px rgba(245,158,11,0.04),0 20px 50px rgba(245,158,11,0.3);animation:splashPop 0.8s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes splashPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.splash-name{font-size:36px;font-weight:800;letter-spacing:-1px;}
+.splash-name span{color:var(--p1);}
+.splash-tag{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:1px;}
+.splash-num{margin-top:24px;padding:12px 24px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:20px;font-size:14px;font-weight:700;color:var(--p1);text-align:center;}
+.splash-loader{display:flex;gap:6px;justify-content:center;margin-top:32px;}
+.sl-dot{width:8px;height:8px;border-radius:50%;background:var(--p1);animation:slDot 1.2s ease-in-out infinite;}
+.sl-dot:nth-child(2){animation-delay:0.2s;}
+.sl-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes slDot{0%,80%,100%{transform:scale(0.5);opacity:0.3}40%{transform:scale(1);opacity:1}}
+
+/* ===== WHO PAGE ===== */
+#whoPage{align-items:center;justify-content:center;padding:24px;}
+.who-title{font-size:26px;font-weight:800;text-align:center;margin-bottom:6px;}
+.who-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:36px;}
+.who-cards{display:flex;flex-direction:column;gap:14px;width:100%;}
+.who-card{background:var(--surf);border:2px solid var(--border2);border-radius:20px;padding:24px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.who-card::before{content:'';position:absolute;inset:0;background:var(--g1);opacity:0;transition:opacity 0.2s;}
+.who-card:hover{border-color:var(--p1);transform:translateY(-2px);}
+.who-card:hover::before{opacity:0.05;}
+.wc-icon{width:64px;height:64px;border-radius:18px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;box-shadow:0 4px 16px rgba(245,158,11,0.3);}
+.wc-info{flex:1;}
+.wc-title{font-size:18px;font-weight:800;margin-bottom:3px;}
+.wc-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.wc-arrow{color:var(--p1);font-size:22px;}
+
+/* ===== AUTH ===== */
+#authPage{padding:0;}
+.auth-header{padding:20px 20px 0;display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.back-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.back-btn:hover{border-color:var(--p1);color:var(--p1);}
+.auth-header-info{flex:1;}
+.auth-header-title{font-size:20px;font-weight:800;}
+.auth-header-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.auth-role-badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;}
+.arb-driver{background:rgba(245,158,11,0.15);color:var(--p1);border:1px solid rgba(245,158,11,0.3);}
+.arb-client{background:rgba(59,130,246,0.15);color:var(--blue);border:1px solid rgba(59,130,246,0.3);}
+
+.auth-body{padding:0 20px;}
+.steps{display:flex;align-items:center;justify-content:center;margin-bottom:28px;}
+.sn{width:30px;height:30px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);transition:all 0.3s;flex-shrink:0;}
+.sn.cur{border-color:var(--p1);color:var(--p1);background:rgba(245,158,11,0.1);}
+.sn.ok{background:var(--green);border-color:var(--green);color:white;}
+.sl{width:36px;height:2px;background:var(--border2);transition:background 0.3s;}
+.sl.ok{background:var(--green);}
+.slabs{display:flex;justify-content:space-between;margin-bottom:24px;}
+.slab{flex:1;text-align:center;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);transition:color 0.3s;}
+.slab.cur{color:var(--p1);}
+.slab.ok{color:var(--green);}
+
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.fi-wrap{position:relative;}
+.fi-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;}
+.fi{width:100%;padding:13px 14px 13px 44px;background:rgba(0,0,0,0.3);border:1.5px solid var(--border2);border-radius:14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;transition:all 0.2s;}
+.fi:focus{border-color:var(--p1);box-shadow:0 0 0 3px rgba(245,158,11,0.1);}
+.fi::placeholder{color:var(--muted);}
+.fi.ok{border-color:var(--green);}
+.fi.bad{border-color:var(--red);}
+.fi-no-icon{padding-left:14px;}
+
+.errmsg{display:none;font-size:12px;color:var(--red);padding:9px 12px;border-radius:10px;margin:8px 0;background:rgba(239,68,68,0.08);border-left:3px solid var(--red);}
+.errmsg.on{display:block;}
+.okmsg{display:none;font-size:12px;color:var(--green);padding:9px 12px;border-radius:10px;margin:8px 0;background:rgba(16,185,129,0.08);border-left:3px solid var(--green);}
+.okmsg.on{display:block;}
+
+.btn-main{width:100%;padding:15px;background:var(--g1);color:white;border:none;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:8px;box-shadow:0 4px 20px rgba(245,158,11,0.3);display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-main:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.1);}
+.btn-main:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.btn-outline{width:100%;padding:14px;background:transparent;border:1.5px solid var(--border2);border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--text);transition:all 0.2s;margin-top:8px;}
+.btn-outline:hover{border-color:var(--p1);color:var(--p1);}
+
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:sp 0.7s linear infinite;display:none;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* Phone input */
+.phone-row{display:flex;gap:8px;}
+.phone-prefix{padding:13px 14px;background:rgba(0,0,0,0.3);border:1.5px solid var(--border2);border-radius:14px;color:var(--text);font-size:14px;font-weight:700;flex-shrink:0;display:flex;align-items:center;gap:6px;}
+
+/* OTP */
+.otp-row{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+.ob{width:46px;height:56px;background:rgba(0,0,0,0.3);border:2px solid var(--border2);border-radius:12px;color:var(--p1);font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;text-align:center;outline:none;transition:all 0.2s;}
+.ob:focus{border-color:var(--p1);box-shadow:0 0 0 3px rgba(245,158,11,0.12);}
+.ob.ok{border-color:var(--green);color:var(--green);}
+.ob.bad{border-color:var(--red);animation:shake 0.4s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.email-badge{background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;text-align:center;margin-bottom:16px;}
+.email-badge-icon{font-size:32px;margin-bottom:6px;}
+.email-badge-text{font-size:12px;color:var(--muted);}
+.email-badge-email{font-size:14px;font-weight:700;color:var(--p1);margin-top:3px;}
+
+.timer-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+.timer-txt{font-size:12px;color:var(--muted);}
+.resend-btn{background:none;border:none;color:var(--p1);font-size:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;}
+.resend-btn:disabled{opacity:0.3;color:var(--muted);cursor:not-allowed;}
+
+.pw-bar{display:flex;gap:3px;margin-top:6px;}
+.pw-seg{height:3px;flex:1;border-radius:2px;background:var(--border2);transition:background 0.3s;}
+.pw-lbl{font-size:10px;margin-top:4px;color:var(--muted);}
+
+/* ===== APP ===== */
+#appPage{flex-direction:column;background:var(--bg);}
+
+/* Top bar */
+.app-topbar{
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,15,26,0.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:90;
+}
+.atb-left{display:flex;align-items:center;gap:10px;}
+.atb-logo{font-size:18px;font-weight:800;}
+.atb-logo span{color:var(--p1);}
+.atb-right{display:flex;align-items:center;gap:8px;}
+.atb-av{width:34px;height:34px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white;cursor:pointer;}
+.atb-notif{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;position:relative;}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--red);position:absolute;top:6px;right:6px;border:2px solid var(--bg);}
+
+/* Emergency nums */
+.emergency-bar{
+  background:rgba(245,158,11,0.08);border-bottom:1px solid rgba(245,158,11,0.15);
+  padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:20px;
+}
+.em-item{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--p1);}
+
+/* Bot nav */
+.bot-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(10,15,26,0.97);border-top:1px solid var(--border);display:flex;align-items:center;padding:8px 0 20px;z-index:100;backdrop-filter:blur(20px);}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 0;}
+.bi-ico{font-size:22px;transition:transform 0.2s;}
+.bi-lbl{font-size:9px;font-weight:600;color:var(--muted);}
+.bi.on .bi-lbl{color:var(--p1);}
+.bi.on .bi-ico{transform:scale(1.15);}
+.bi-dot{width:4px;height:4px;border-radius:50%;background:var(--p1);display:none;margin-top:1px;}
+.bi.on .bi-dot{display:block;}
+
+.app-content{flex:1;padding:0 0 80px;overflow-y:auto;}
+.panel{display:none;}
+.panel.on{display:block;animation:fu 0.3s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== MAP PANEL ===== */
+.map-container{position:relative;}
+.fake-map{
+  height:300px;
+  background:linear-gradient(135deg,#0d1b2a,#1a2f45);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+/* Map grid lines */
+.fake-map::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,0.08) 1px,transparent 1px);
+  background-size:30px 30px;
+  animation:mapMove 10s linear infinite;
+}
+@keyframes mapMove{0%{background-position:0 0}100%{background-position:30px 30px}}
+
+.map-roads{position:absolute;inset:0;pointer-events:none;}
+.map-road{position:absolute;background:rgba(255,255,255,0.06);border-radius:2px;}
+.map-road.h{height:4px;width:100%;}
+.map-road.v{width:4px;height:100%;}
+
+.my-location{
+  position:absolute;width:20px;height:20px;
+  border-radius:50%;background:var(--blue);
+  border:3px solid white;
+  box-shadow:0 0 0 8px rgba(59,130,246,0.2),0 4px 12px rgba(59,130,246,0.4);
+  animation:locPulse 2s infinite;
+  cursor:pointer;
+}
+@keyframes locPulse{0%,100%{box-shadow:0 0 0 4px rgba(59,130,246,0.3),0 4px 12px rgba(59,130,246,0.4);}50%{box-shadow:0 0 0 12px rgba(59,130,246,0.1),0 4px 12px rgba(59,130,246,0.4);}}
+
+.driver-marker{
+  position:absolute;
+  width:36px;height:36px;
+  border-radius:50%;background:var(--p1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;border:3px solid white;
+  box-shadow:0 4px 12px rgba(245,158,11,0.5);
+  cursor:pointer;transition:all 0.3s;
+}
+
+.map-overlay-top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;}
+.map-btn{padding:8px 14px;background:rgba(10,15,26,0.9);border:1px solid var(--border2);border-radius:20px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;backdrop-filter:blur(10px);display:flex;align-items:center;gap:5px;}
+.map-btn.active{background:var(--p1);border-color:var(--p1);color:white;}
+
+.map-zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;}
+.zoom-btn{width:36px;height:36px;background:rgba(10,15,26,0.9);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+
+/* ===== ORDER PANEL ===== */
+.order-sheet{
+  background:var(--surf);border-radius:24px 24px 0 0;
+  padding:16px 16px 0;margin-top:-20px;
+  box-shadow:0 -4px 30px rgba(0,0,0,0.3);
+  position:relative;z-index:10;
+}
+.sheet-handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px;}
+
+.addr-input-wrap{margin-bottom:12px;}
+.addr-input{
+  width:100%;padding:13px 14px 13px 44px;
+  background:var(--card);border:1.5px solid var(--border2);
+  border-radius:14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;outline:none;transition:all 0.2s;
+}
+.addr-input:focus{border-color:var(--p1);}
+.addr-input::placeholder{color:var(--muted);}
+.addr-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;}
+
+.price-preview{
+  background:var(--card);border:1px solid var(--border2);border-radius:16px;
+  padding:14px 16px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.pp-left{}
+.pp-label{font-size:11px;color:var(--muted);margin-bottom:2px;}
+.pp-price{font-size:24px;font-weight:800;color:var(--p1);}
+.pp-detail{font-size:11px;color:var(--muted);margin-top:2px;}
+.pp-right{text-align:right;}
+.pp-dist{font-size:13px;font-weight:700;}
+.pp-time{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* Tarif cards */
+.tarif-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.tarif-card{background:var(--card);border:2px solid var(--border2);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.tarif-card.sel{border-color:var(--p1);background:rgba(245,158,11,0.08);}
+.tc-icon{font-size:24px;margin-bottom:4px;}
+.tc-name{font-size:11px;font-weight:700;}
+.tc-price{font-size:12px;color:var(--p1);font-weight:700;margin-top:2px;}
+
+/* ===== TAXOMETER ===== */
+.taxometer{
+  background:linear-gradient(135deg,#0a1628,#0d1f38);
+  border:2px solid rgba(245,158,11,0.3);border-radius:20px;
+  padding:20px;margin:16px;
+  box-shadow:0 0 30px rgba(245,158,11,0.1),inset 0 0 30px rgba(0,0,0,0.3);
+}
+.taxi-status-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.taxi-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;}
+.status-dot-a{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.5s infinite;}
+.status-dot-w{width:8px;height:8px;border-radius:50%;background:var(--p1);box-shadow:0 0 8px var(--p1);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.taxi-timer{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--muted);}
+
+.taxi-price-big{text-align:center;margin-bottom:16px;}
+.tpb-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.tpb-price{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:var(--p1);line-height:1;text-shadow:0 0 30px rgba(245,158,11,0.3);}
+.tpb-som{font-size:18px;color:var(--muted);}
+
+.taxi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.ts{background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:12px;padding:10px;text-align:center;}
+.ts-val{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+.ts-lbl{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px;}
+
+.taxi-breakdown{background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:12px;padding:12px;}
+.tb-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;}
+.tb-row:not(:last-child){border-bottom:1px solid var(--border);}
+.tb-label{color:var(--muted);}
+.tb-val{font-weight:700;color:var(--text);}
+
+/* ===== DRIVER PANEL ===== */
+.driver-online-toggle{
+  margin:16px;background:var(--surf);border:1px solid var(--border2);
+  border-radius:20px;padding:18px;display:flex;align-items:center;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.driver-online-toggle::before{content:'';position:absolute;inset:0;background:var(--g1);opacity:0;transition:opacity 0.3s;}
+.driver-online-toggle.online::before{opacity:0.06;}
+.dot-info{}
+.dot-title{font-size:16px;font-weight:800;}
+.dot-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.toggle-sw{width:56px;height:30px;border-radius:15px;background:var(--border2);position:relative;cursor:pointer;transition:background 0.3s;flex-shrink:0;}
+.toggle-sw.on{background:var(--green);}
+.toggle-sw::after{content:'';position:absolute;width:24px;height:24px;border-radius:50%;background:white;top:3px;left:3px;transition:transform 0.3s;box-shadow:0 2px 6px rgba(0,0,0,0.3);}
+.toggle-sw.on::after{transform:translateX(26px);}
+
+.income-card{
+  margin:0 16px 14px;background:var(--surf);border:1px solid var(--border2);
+  border-radius:20px;padding:18px;position:relative;overflow:hidden;
+}
+.income-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g1);}
+.ic-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+.ic-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.ics{text-align:center;}
+.ics-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--p1);}
+.ics-lbl{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* New order popup */
+.order-popup{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(200px);
+  width:calc(100% - 32px);max-width:420px;
+  background:var(--surf);border:1px solid var(--border2);border-radius:20px;
+  padding:20px;z-index:200;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 -8px 40px rgba(0,0,0,0.5);
+}
+.order-popup.show{transform:translateX(-50%) translateY(0);display:block!important;}
+.op-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.op-title{font-size:16px;font-weight:800;}
+.op-timer{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--p1);}
+.op-route{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:14px;margin-bottom:14px;}
+.op-addr{display:flex;align-items:flex-start;gap:10px;padding:4px 0;}
+.op-addr:not(:last-child){border-bottom:1px dashed var(--border2);padding-bottom:8px;margin-bottom:8px;}
+.op-addr-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.op-addr-dot.from{background:var(--green);}
+.op-addr-dot.to{background:var(--p1);}
+.op-addr-text{font-size:13px;flex:1;}
+.op-addr-label{font-size:10px;color:var(--muted);}
+.op-info{display:flex;justify-content:space-between;margin-bottom:14px;}
+.op-info-item{text-align:center;background:var(--card);border-radius:10px;padding:8px 12px;flex:1;margin:0 4px;}
+.op-info-val{font-size:14px;font-weight:800;color:var(--p1);}
+.op-info-lbl{font-size:9px;color:var(--muted);margin-top:2px;}
+.op-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.op-accept{padding:14px;background:var(--g1);color:white;border:none;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(245,158,11,0.3);}
+.op-reject{padding:14px;background:transparent;border:1.5px solid var(--border2);border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);}
+
+/* Trip active */
+.trip-card{
+  margin:16px;background:var(--surf);border:1px solid var(--border2);
+  border-radius:20px;overflow:hidden;
+}
+.trip-status-bar{
+  padding:12px 16px;display:flex;align-items:center;gap:10px;
+  background:rgba(16,185,129,0.08);border-bottom:1px solid rgba(16,185,129,0.15);
+}
+.tsb-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1s infinite;}
+.tsb-text{font-size:13px;font-weight:700;color:var(--green);}
+.trip-driver-info{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);}
+.tdi-av{width:48px;height:48px;border-radius:14px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.tdi-name{font-size:15px;font-weight:700;}
+.tdi-car{font-size:12px;color:var(--muted);margin-top:2px;}
+.tdi-rating{font-size:12px;color:var(--p1);margin-top:2px;}
+.tdi-right{margin-left:auto;display:flex;flex-direction:column;gap:6px;}
+.call-btn{padding:8px 14px;background:var(--g1);color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;}
+.cancel-btn{padding:8px 14px;background:transparent;border:1px solid var(--border2);border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);}
+
+/* ===== PROFILE ===== */
+.profile-hero{
+  padding:20px 16px;background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(245,158,11,0.03));
+  border-bottom:1px solid var(--border);
+}
+.ph-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.ph-av{width:72px;height:72px;border-radius:20px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:white;flex-shrink:0;box-shadow:0 4px 20px rgba(245,158,11,0.3);}
+.ph-name{font-size:20px;font-weight:800;}
+.ph-role{font-size:12px;color:var(--muted);margin-top:2px;}
+.ph-rating{display:flex;align-items:center;gap:4px;margin-top:4px;}
+.ph-stars{color:var(--p1);font-size:14px;}
+.ph-rating-val{font-size:13px;font-weight:700;}
+.ph-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.phs{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:12px;text-align:center;}
+.phs-val{font-size:20px;font-weight:800;color:var(--p1);}
+.phs-lbl{font-size:10px;color:var(--muted);margin-top:2px;}
+
+.profile-menu{padding:16px;}
+.pm-section{margin-bottom:8px;}
+.pm-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding:0 4px;}
+.pm-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surf);border:1px solid var(--border2);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:all 0.2s;}
+.pm-item:hover{border-color:var(--p1);}
+.pm-ico{width:38px;height:38px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.pm-text{flex:1;}
+.pm-label{font-size:14px;font-weight:600;}
+.pm-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.pm-arrow{color:var(--muted);font-size:18px;}
+.pm-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.pmb-green{background:rgba(16,185,129,0.15);color:var(--green);}
+.pmb-yellow{background:rgba(245,158,11,0.15);color:var(--p1);}
+.pmb-red{background:rgba(239,68,68,0.15);color:var(--red);}
+
+.logout-btn{width:100%;padding:14px;background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.25);border-radius:14px;color:var(--red);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:8px;}
+.logout-btn:hover{background:rgba(239,68,68,0.15);}
+
+/* ===== HISTORY ===== */
+.hist-item{
+  background:var(--surf);border:1px solid var(--border2);border-radius:16px;
+  padding:14px 16px;margin:0 16px 10px;
+}
+.hi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.hi-date{font-size:11px;color:var(--muted);}
+.hi-price{font-size:16px;font-weight:800;color:var(--p1);}
+.hi-route{display:flex;flex-direction:column;gap:4px;}
+.hi-addr{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+.hi-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.hi-dot.f{background:var(--green);}
+.hi-dot.t{background:var(--p1);}
+.hi-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.hi-status{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;}
+.his-done{background:rgba(16,185,129,0.15);color:var(--green);}
+.his-cancel{background:rgba(239,68,68,0.15);color:var(--red);}
+.hi-km{font-size:11px;color:var(--muted);}
+
+/* Toast */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(10,15,26,0.97);border:1px solid var(--border2);color:var(--text);padding:12px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:9999;opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,0.5);}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:300;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.on{display:flex;}
+.modal-box{width:100%;max-width:480px;background:var(--surf);border-radius:24px 24px 0 0;padding:24px 20px 40px;animation:slideUp 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 20px;}
+.modal-title{font-size:20px;font-weight:800;margin-bottom:16px;}
+
+/* Sections */
+.sec-pad{padding:16px;}
+.sec-title{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+
+/* Responsive */
+@media(max-width:380px){.tpb-price{font-size:40px;}}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div class="page on" id="splashPage">
+  <div class="splash-logo">
+    <div class="splash-icon">🚕</div>
+    <div class="splash-name">Taxi <span>1122</span></div>
+    <div class="splash-tag">ISHONCHLI TAXI XIZMATI</div>
+    <div class="splash-num">
+      📞 1122 &nbsp;|&nbsp; +998 95 806 48 06
+    </div>
+    <div class="splash-loader">
+      <div class="sl-dot"></div>
+      <div class="sl-dot"></div>
+      <div class="sl-dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO ARE YOU -->
+<div class="page" id="whoPage">
+  <div style="text-align:center;margin-bottom:8px">
+    <div style="font-size:40px;margin-bottom:8px">👋</div>
+    <div class="who-title">Siz kimsiz?</div>
+    <div class="who-sub">Ro'yxatdan o'tish uchun turni tanlang</div>
+  </div>
+  <div class="who-cards">
+    <div class="who-card" onclick="selectRole('driver')">
+      <div class="wc-icon">🚗</div>
+      <div class="wc-info">
+        <div class="wc-title">Haydovchi</div>
+        <div class="wc-desc">Buyurtmalarni qabul qiling va daromad ishlang. Online/Offline rejim, daromad statistikasi.</div>
+      </div>
+      <div class="wc-arrow">›</div>
+    </div>
+    <div class="who-card" onclick="selectRole('client')">
+      <div class="wc-icon" style="background:linear-gradient(135deg,#3b82f6,#6366f1)">👤</div>
+      <div class="wc-info">
+        <div class="wc-title">Mijoz</div>
+        <div class="wc-desc">Taxi chaqiring, narxni oldindan ko'ring va haydovchini real vaqtda kuzating.</div>
+      </div>
+      <div class="wc-arrow">›</div>
+    </div>
+  </div>
+  <div style="margin-top:20px;text-align:center;font-size:12px;color:var(--muted)">
+    Allaqachon ro'yxatdan o'tganmisiz?<br>
+    <button onclick="showLogin()" style="background:none;border:none;color:var(--p1);font-size:13px;font-weight:700;cursor:pointer;margin-top:4px">Kirish →</button>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="page" id="authPage">
+  <div class="auth-header">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <div class="auth-header-info">
+      <div class="auth-header-title" id="authTitle">Ro'yxatdan o'tish</div>
+      <div class="auth-header-sub" id="authSub">Taxi 1122 ga xush kelibsiz</div>
+    </div>
+    <span class="auth-role-badge" id="authRoleBadge">—</span>
+  </div>
+  <div class="auth-body">
+    <div class="steps">
+      <div class="sn cur" id="sn1">1</div><div class="sl" id="sl1"></div>
+      <div class="sn" id="sn2">2</div><div class="sl" id="sl2"></div>
+      <div class="sn" id="sn3">3</div>
+    </div>
+    <div class="slabs">
+      <div class="slab cur" id="sb1">Ma'lumot</div>
+      <div class="slab" id="sb2">Tasdiqlash</div>
+      <div class="slab" id="sb3">Parol</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="s1">
+      <div class="fg">
+        <label class="fl">Ism</label>
+        <div class="fi-wrap"><span class="fi-icon">👤</span><input class="fi" type="text" id="rFName" placeholder="Sardor" oninput="vN(this)"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Familiya</label>
+        <div class="fi-wrap"><span class="fi-icon">👤</span><input class="fi" type="text" id="rLName" placeholder="Toshmatov" oninput="vN(this)"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Telefon raqam</label>
+        <div class="phone-row">
+          <div class="phone-prefix">🇺🇿 +998</div>
+          <input class="fi fi-no-icon" type="tel" id="rPhone" placeholder="90 123 45 67" maxlength="12" style="flex:1">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Telegram Username</label>
+        <div class="fi-wrap"><span class="fi-icon">✈️</span><input class="fi" type="text" id="rTelegram" placeholder="@username" oninput="this.value=this.value.startsWith('@')?this.value:'@'+this.value"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px;padding:8px 12px;background:rgba(0,149,255,0.06);border-radius:8px;border-left:3px solid #0095ff">
+          ⚠️ Avval <strong style="color:#0095ff">@Taxi1122OtpBot</strong> ga Telegramda <strong>/start</strong> yuboring!
+        </div>
+      </div>
+      <div id="e1" class="errmsg"></div>
+      <button class="btn-main" id="b1" onclick="st1()">
+        <div class="spin" id="sp1"></div>
+        <span id="b1T">DAVOM ETISH →</span>
+      </button>
+      <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted)">
+        Hisobingiz bormi? <button onclick="showLogin()" style="background:none;border:none;color:var(--p1);font-size:12px;font-weight:700;cursor:pointer">Kirish</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: OTP -->
+    <div id="s2" style="display:none">
+      <div class="email-badge">
+        <div class="email-badge-icon">✈️</div>
+        <div class="email-badge-text">Tasdiqlash kodi Telegramga yuborildi</div>
+        <div class="email-badge-email" id="eSh">—</div>
+      </div>
+      <div class="otp-row">
+        <input class="ob" type="tel" maxlength="1" id="o1" oninput="oN(this,'o2')" onkeydown="oB(event,this,'')">
+        <input class="ob" type="tel" maxlength="1" id="o2" oninput="oN(this,'o3')" onkeydown="oB(event,this,'o1')">
+        <input class="ob" type="tel" maxlength="1" id="o3" oninput="oN(this,'o4')" onkeydown="oB(event,this,'o2')">
+        <input class="ob" type="tel" maxlength="1" id="o4" oninput="oN(this,'o5')" onkeydown="oB(event,this,'o3')">
+        <input class="ob" type="tel" maxlength="1" id="o5" oninput="oN(this,'o6')" onkeydown="oB(event,this,'o4')">
+        <input class="ob" type="tel" maxlength="1" id="o6" oninput="oN(this,'')" onkeydown="oB(event,this,'o5')">
+      </div>
+      <div id="e2" class="errmsg"></div>
+      <div class="okmsg" id="ok2">✅ Kod tasdiqlandi!</div>
+      <button class="btn-main" id="b2" onclick="st2()"><span id="b2T">TASDIQLASH →</span></button>
+      <div class="timer-row">
+        <span class="timer-txt">⏱ <span id="tTx">60s</span> da yangilash</span>
+        <button class="resend-btn" id="resB" disabled onclick="resend()">Qayta yuborish</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Password -->
+    <div id="s3" style="display:none">
+      <div class="okmsg on">✅ Email tasdiqlandi!</div>
+      <div class="fg" style="margin-top:10px">
+        <label class="fl">Parol yarating</label>
+        <div class="fi-wrap"><span class="fi-icon">🔒</span><input class="fi" type="password" id="rP" placeholder="Kamida 6 belgi" oninput="pwS(this.value)"></div>
+        <div class="pw-bar"><div class="pw-seg" id="pw1"></div><div class="pw-seg" id="pw2"></div><div class="pw-seg" id="pw3"></div><div class="pw-seg" id="pw4"></div></div>
+        <div class="pw-lbl" id="pwL"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Parolni tasdiqlang</label>
+        <div class="fi-wrap"><span class="fi-icon">🔒</span><input class="fi" type="password" id="rP2" placeholder="Takrorlang" oninput="vP2(this)" onkeydown="if(event.key==='Enter')st3()"></div>
+      </div>
+      <div id="e3" class="errmsg"></div>
+      <button class="btn-main" onclick="st3()">🚕 HISOB YARATISH</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔑 Kirish</div>
+    <div class="fg">
+      <label class="fl">Email yoki Telefon</label>
+      <div class="fi-wrap"><span class="fi-icon">📧</span><input class="fi" type="text" id="lE" placeholder="email@example.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    </div>
+    <div class="fg">
+      <label class="fl">Parol</label>
+      <div class="fi-wrap"><span class="fi-icon">🔒</span><input class="fi" type="password" id="lP" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    </div>
+    <div id="lErr" class="errmsg"></div>
+    <button class="btn-main" id="lBtn" onclick="doLogin()">
+      <div class="spin" id="lSp"></div>
+      <span id="lBT">KIRISH →</span>
+    </button>
+    <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);border-radius:12px;padding:12px;margin-top:12px;font-size:11px;color:var(--muted);text-align:center;line-height:1.8">
+      <strong style="color:var(--p2)">DEMO:</strong><br>
+      haydovchi@taxi.uz / 12345 (Haydovchi)<br>
+      mijoz@taxi.uz / 12345 (Mijoz)
+    </div>
+    <button class="btn-outline" onclick="closeModal('loginModal')" style="margin-top:8px">Bekor qilish</button>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div class="page" id="appPage">
+  <div class="app-topbar">
+    <div class="atb-left">
+      <div style="font-size:24px">🚕</div>
+      <div class="atb-logo">Taxi <span>1122</span></div>
+    </div>
+    <div class="atb-right">
+      <div class="atb-notif" onclick="showToast('🔔 Bildirishnomalar')">
+        🔔<div class="notif-dot"></div>
+      </div>
+      <div class="atb-av" id="topAv" onclick="showPanel('profile')">T</div>
+    </div>
+  </div>
+
+  <div class="emergency-bar">
+    <div class="em-item">📞 <span>1122</span></div>
+    <div style="width:1px;height:14px;background:var(--border2)"></div>
+    <div class="em-item">📱 <span>+998 95 806 48 06</span></div>
+  </div>
+
+  <div class="app-content">
+
+    <!-- MAP + ORDER PANEL -->
+    <div class="panel on" id="mapPanel">
+
+      <!-- Fake Map -->
+      <div class="map-container">
+        <div class="fake-map" id="fakeMap">
+          <!-- Roads -->
+          <div class="map-roads">
+            <div class="map-road h" style="top:30%"></div>
+            <div class="map-road h" style="top:60%"></div>
+            <div class="map-road h" style="top:80%"></div>
+            <div class="map-road v" style="left:25%"></div>
+            <div class="map-road v" style="left:60%"></div>
+            <div class="map-road v" style="left:80%"></div>
+          </div>
+          <!-- My location -->
+          <div class="my-location" style="top:45%;left:45%" id="myLoc"></div>
+          <!-- Driver markers -->
+          <div class="driver-marker" style="top:25%;left:20%" onclick="showToast('🚗 Haydovchi: Jasur | ⭐ 4.8')">🚗</div>
+          <div class="driver-marker" style="top:55%;left:65%" onclick="showToast('🚗 Haydovchi: Sardor | ⭐ 4.9')">🚗</div>
+          <div class="driver-marker" style="top:35%;left:70%" onclick="showToast('🚗 Haydovchi: Bobur | ⭐ 4.7')">🚗</div>
+          <!-- Map controls -->
+          <div class="map-overlay-top">
+            <div class="map-btn active" id="mapLiveBtn" onclick="toggleLive()">📍 Live</div>
+            <div class="map-btn" onclick="showToast('🚦 Trafik ma\'lumoti')">🚦 Trafik</div>
+            <div class="map-btn" onclick="showToast('🛣️ Marshrutlar')">🛣️ Yo\'l</div>
+          </div>
+          <div class="map-zoom">
+            <button class="zoom-btn" onclick="showToast('🔍 Zoom in')">+</button>
+            <button class="zoom-btn" onclick="showToast('🔍 Zoom out')">−</button>
+            <button class="zoom-btn" onclick="centerMap()" title="Mening joylashuvim">◎</button>
+          </div>
+          <!-- Map label -->
+          <div style="position:absolute;bottom:16px;left:16px;font-size:10px;color:rgba(255,255,255,0.3)">📍 Toshkent, O'zbekiston</div>
+        </div>
+
+        <!-- Order Sheet -->
+        <div class="order-sheet" id="orderSheet">
+          <div class="sheet-handle"></div>
+
+          <!-- CLIENT VIEW -->
+          <div id="clientOrderView">
+            <div style="margin-bottom:12px;position:relative">
+              <span class="addr-icon" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px">🟢</span>
+              <input class="addr-input" type="text" placeholder="Qayerdasiz? (Boshlanish manzili)" id="fromAddr" value="Yunusobod, 19-kvartal">
+            </div>
+            <div style="margin-bottom:14px;position:relative">
+              <span class="addr-icon" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px">🔴</span>
+              <input class="addr-input" type="text" placeholder="Qayerga? (Manzil kiriting)" id="toAddr" oninput="calcPrice()">
+            </div>
+
+            <!-- Tarif tanlash -->
+            <div class="tarif-row">
+              <div class="tarif-card sel" onclick="selectTarif(this,'economy')">
+                <div class="tc-icon">🚗</div>
+                <div class="tc-name">Econom</div>
+                <div class="tc-price">5 000 so'm</div>
+              </div>
+              <div class="tarif-card" onclick="selectTarif(this,'comfort')">
+                <div class="tc-icon">🚙</div>
+                <div class="tc-name">Comfort</div>
+                <div class="tc-price">8 000 so'm</div>
+              </div>
+              <div class="tarif-card" onclick="selectTarif(this,'business')">
+                <div class="tc-icon">🚖</div>
+                <div class="tc-name">Business</div>
+                <div class="tc-price">15 000 so'm</div>
+              </div>
+            </div>
+
+            <!-- Price preview -->
+            <div class="price-preview" id="pricePreview" style="display:none">
+              <div class="pp-left">
+                <div class="pp-label">Taxminiy narx</div>
+                <div class="pp-price" id="ppPrice">—</div>
+                <div class="pp-detail" id="ppDetail">—</div>
+              </div>
+              <div class="pp-right">
+                <div class="pp-dist" id="ppDist">— km</div>
+                <div class="pp-time" id="ppTime">— daqiqa</div>
+              </div>
+            </div>
+
+            <button class="btn-main" id="orderBtn" onclick="callTaxi()" style="display:none">
+              🚕 TAXI CHAQIRISH
+            </button>
+            <button class="btn-main" onclick="calcPrice()" id="calcBtn">
+              🔍 NARXNI HISOBLASH
+            </button>
+          </div>
+
+          <!-- DRIVER VIEW -->
+          <div id="driverOrderView" style="display:none">
+            <div class="driver-online-toggle" id="driverToggle">
+              <div class="dot-info">
+                <div class="dot-title" id="driverStatusTxt">Offline</div>
+                <div class="dot-sub">Online bo'lish uchun toggle ni yoqing</div>
+              </div>
+              <div class="toggle-sw" id="onlineToggle" onclick="toggleDriverOnline()"></div>
+            </div>
+            <div style="padding:0 0 10px;text-align:center;font-size:13px;color:var(--muted)" id="driverOnlineInfo">
+              Buyurtma qabul qilish uchun Online bo'ling
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE TRIP (client) -->
+      <div id="activeTripCard" style="display:none;margin:0 16px 16px">
+        <div class="trip-card">
+          <div class="trip-status-bar">
+            <div class="tsb-dot"></div>
+            <div class="tsb-text" id="tripStatusText">Haydovchi yo'lda...</div>
+          </div>
+          <div class="trip-driver-info">
+            <div class="tdi-av">👨</div>
+            <div>
+              <div class="tdi-name">Jasur Nazarov</div>
+              <div class="tdi-car">🚗 Nexia 3 • 01 AAA 234</div>
+              <div class="tdi-rating">⭐ 4.8 • 234 trip</div>
+            </div>
+            <div class="tdi-right">
+              <button class="call-btn" onclick="showToast('📞 +998901234567 ga qo\'ng\'iroq...')">📞 Ring</button>
+              <button class="cancel-btn" onclick="cancelTrip()">Bekor</button>
+            </div>
+          </div>
+        </div>
+        <!-- Live taxometer -->
+        <div class="taxometer" id="liveTaxometer">
+          <div class="taxi-status-bar">
+            <div class="taxi-status"><div class="status-dot-a"></div> TRIP JARAYONDA</div>
+            <div class="taxi-timer" id="taxiTimer">00:00</div>
+          </div>
+          <div class="taxi-price-big">
+            <div class="tpb-label">JORIY NARX</div>
+            <div class="tpb-price"><span id="taxiPrice">5,000</span><span class="tpb-som"> so'm</span></div>
+          </div>
+          <div class="taxi-stats">
+            <div class="ts"><div class="ts-val" id="taxiKm">0.0</div><div class="ts-lbl">km</div></div>
+            <div class="ts"><div class="ts-val" id="taxiSpeed">0</div><div class="ts-lbl">km/h</div></div>
+            <div class="ts"><div class="ts-val" id="taxiWait">0</div><div class="ts-lbl">Kutish dq</div></div>
+          </div>
+          <div class="taxi-breakdown">
+            <div class="tb-row"><span class="tb-label">Boshlang'ich</span><span class="tb-val">5,000 so'm</span></div>
+            <div class="tb-row"><span class="tb-label">Masofa (<span id="tbKm">0.0</span> km)</span><span class="tb-val" id="tbKmPrice">0 so'm</span></div>
+            <div class="tb-row"><span class="tb-label">Kutish (<span id="tbWait">0</span> dq)</span><span class="tb-val" id="tbWaitPrice">0 so'm</span></div>
+          </div>
+        </div>
+        <button class="btn-main" onclick="endTrip()">✅ TRIPNI YAKUNLASH</button>
+      </div>
+    </div>
+
+    <!-- DRIVER INCOME PANEL -->
+    <div class="panel" id="driverPanel">
+      <div class="sec-pad">
+        <div class="sec-title">📊 Daromad statistikasi</div>
+        <div class="income-card">
+          <div class="ic-title">BUGUNGI KUN</div>
+          <div class="ic-stats">
+            <div class="ics"><div class="ics-val" id="todayIncome">0</div><div class="ics-lbl">so'm</div></div>
+            <div class="ics"><div class="ics-val" id="todayTrips">0</div><div class="ics-lbl">trip</div></div>
+            <div class="ics"><div class="ics-val" id="todayKm">0</div><div class="ics-lbl">km</div></div>
+          </div>
+        </div>
+        <div class="income-card">
+          <div class="ic-title">BU OY</div>
+          <div class="ic-stats">
+            <div class="ics"><div class="ics-val" id="monthIncome">0</div><div class="ics-lbl">so'm</div></div>
+            <div class="ics"><div class="ics-val" id="monthTrips">0</div><div class="ics-lbl">trip</div></div>
+            <div class="ics"><div class="ics-val" id="monthKm">0</div><div class="ics-lbl">km</div></div>
+          </div>
+        </div>
+        <!-- Weekly chart fake -->
+        <div style="background:var(--surf);border:1px solid var(--border2);border-radius:16px;padding:16px;margin-bottom:14px">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">HAFTALIK DAROMAD</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:80px">
+            ${['Du','Se','Ch','Pa','Ju','Sh','Ya'].map((d,i)=>{
+              const h=[40,65,30,80,55,90,45][i];
+              return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div style="width:100%;height:${h}%;background:var(--g1);border-radius:4px 4px 0 0;opacity:${i===5?1:0.6}"></div>
+                <div style="font-size:9px;color:var(--muted)">${d}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY PANEL -->
+    <div class="panel" id="histPanel">
+      <div class="sec-pad" style="padding-bottom:8px">
+        <div class="sec-title">📋 Sayohatlar tarixi</div>
+      </div>
+      <div id="histList"></div>
+    </div>
+
+    <!-- PROFILE PANEL -->
+    <div class="panel" id="profilePanel">
+      <div class="profile-hero">
+        <div class="ph-top">
+          <div class="ph-av" id="profAv">T</div>
+          <div>
+            <div class="ph-name" id="profName">—</div>
+            <div class="ph-role" id="profRole">—</div>
+            <div class="ph-rating">
+              <div class="ph-stars">★★★★★</div>
+              <div class="ph-rating-val">4.9</div>
+            </div>
+          </div>
+        </div>
+        <div class="ph-stats">
+          <div class="phs"><div class="phs-val" id="profTrips">0</div><div class="phs-lbl">Sayohat</div></div>
+          <div class="phs"><div class="phs-val" id="profKm">0</div><div class="phs-lbl">Km</div></div>
+          <div class="phs" id="profBalanceStat" style="display:none"><div class="phs-val" id="profBalance">0</div><div class="phs-lbl">Balans</div></div>
+        </div>
+      </div>
+
+      <div class="profile-menu">
+        <div class="pm-section">
+          <div class="pm-title">Hisob</div>
+          <div class="pm-item" onclick="showToast('✏️ Profil tahrirlash')">
+            <div class="pm-ico">✏️</div>
+            <div class="pm-text"><div class="pm-label">Profilni tahrirlash</div><div class="pm-sub">Ism, telefon, email</div></div>
+            <div class="pm-arrow">›</div>
+          </div>
+          <div class="pm-item" onclick="showToast('🔒 Parol o\'zgartirish')">
+            <div class="pm-ico">🔒</div>
+            <div class="pm-text"><div class="pm-label">Parol o'zgartirish</div><div class="pm-sub">Xavfsizlik</div></div>
+            <div class="pm-arrow">›</div>
+          </div>
+        </div>
+        <div class="pm-section">
+          <div class="pm-title">Qo'llab-quvvatlash</div>
+          <div class="pm-item" onclick="showToast('📞 1122 - Taxi xizmati')">
+            <div class="pm-ico">📞</div>
+            <div class="pm-text"><div class="pm-label">Taxi 1122</div><div class="pm-sub">Telefon: 1122</div></div>
+            <span class="pm-badge pmb-green">Online</span>
+          </div>
+          <div class="pm-item" onclick="showToast('📱 +998 95 806 48 06')">
+            <div class="pm-ico">📱</div>
+            <div class="pm-text"><div class="pm-label">Qo'llab-quvvatlash</div><div class="pm-sub">+998 95 806 48 06</div></div>
+            <div class="pm-arrow">›</div>
+          </div>
+          <div class="pm-item" onclick="showToast('⭐ Ilova reytingi')">
+            <div class="pm-ico">⭐</div>
+            <div class="pm-text"><div class="pm-label">Ilovani baholang</div><div class="pm-sub">App Store / Play Store</div></div>
+            <span class="pm-badge pmb-yellow">5 ★</span>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()">🚪 Chiqish</button>
+      </div>
+    </div>
+
+  </div><!-- /app-content -->
+
+  <!-- Bottom Nav -->
+  <div class="bot-nav" id="botNav">
+    <div class="bi on" onclick="showPanel('map')" id="navMap"><div class="bi-ico">🗺️</div><div class="bi-lbl">Xarita</div><div class="bi-dot"></div></div>
+    <div class="bi" onclick="showPanel('driver')" id="navDriver" style="display:none"><div class="bi-ico">📊</div><div class="bi-lbl">Daromad</div><div class="bi-dot"></div></div>
+    <div class="bi" onclick="showPanel('hist')" id="navHist"><div class="bi-ico">📋</div><div class="bi-lbl">Tarix</div><div class="bi-dot"></div></div>
+    <div class="bi" onclick="showPanel('profile')" id="navProfile"><div class="bi-ico">👤</div><div class="bi-lbl">Profil</div><div class="bi-dot"></div></div>
+  </div>
+</div>
+
+<!-- ORDER POPUP (for driver) -->
+<div class="order-popup" id="orderPopup" style="display:none">
+  <div class="op-header">
+    <div class="op-title">🚕 Yangi buyurtma!</div>
+    <div class="op-timer" id="opTimer">15</div>
+  </div>
+  <div class="op-route">
+    <div class="op-addr">
+      <div class="op-addr-dot from"></div>
+      <div>
+        <div class="op-addr-label">BOSHLANISH</div>
+        <div class="op-addr-text">Yunusobod, 19-kvartal, 5-uy</div>
+      </div>
+    </div>
+    <div class="op-addr">
+      <div class="op-addr-dot to"></div>
+      <div>
+        <div class="op-addr-label">MANZIL</div>
+        <div class="op-addr-text" id="popupToAddr">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="op-info">
+    <div class="op-info-item"><div class="op-info-val" id="popupDist">—</div><div class="op-info-lbl">km</div></div>
+    <div class="op-info-item"><div class="op-info-val" id="popupPrice">—</div><div class="op-info-lbl">so'm</div></div>
+    <div class="op-info-item"><div class="op-info-val" id="popupTime">—</div><div class="op-info-lbl">daqiqa</div></div>
+  </div>
+  <div class="op-btns">
+    <button class="op-accept" onclick="acceptOrder()">✅ Qabul qilish</button>
+    <button class="op-reject" onclick="rejectOrder()">❌ Rad etish</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ===== EMAILJS =====
+const SVC='service_u2t79iu', TPL='template_xmcosbd', KEY='cyxZ65nfE8uKqIbOa';
+emailjs.init(KEY);
+
+// ===== USERS =====
+const DEMO_USERS=[
+  {name:'Jasur',lastName:'Nazarov',phone:'+998901234567',email:'haydovchi@taxi.uz',pass:'12345',role:'driver',trips:234,km:4521,income:1250000},
+  {name:'Sardor',lastName:'Toshmatov',phone:'+998907654321',email:'mijoz@taxi.uz',pass:'12345',role:'client',trips:47,km:312,income:0},
+];
+function getUsers(){try{return[...DEMO_USERS,...JSON.parse(localStorage.getItem('t1122_users')||'[]')];}catch{return DEMO_USERS;}}
+function saveUser(u){try{const a=JSON.parse(localStorage.getItem('t1122_users')||'[]');a.push(u);localStorage.setItem('t1122_users',JSON.stringify(a));}catch{}}
+
+// ===== STATE =====
+let CU=null,OTP='',OE='',ON='',OPhone='',tInt=null,selectedRole='client';
+let taxiInterval=null,taxiSec=0,taxiKmVal=0,taxiWaitVal=0;
+let driverOnline=false,orderPopupTimer=null;
+let BASE=[5000,8000,15000],KM_RATE=[2000,3000,5000],WAIT_RATE=[500,800,1500];
+let selectedTarif=0;
+let trips=[];
+
+// ===== SPLASH =====
+window.onload=()=>{
+  setTimeout(()=>{
+    // Check session
+    try{
+      const s=JSON.parse(localStorage.getItem('t1122_session'));
+      if(s){CU=s;enterApp();return;}
+    }catch{}
+    showPage('whoPage');
+  },2500);
+};
+
+// ===== NAVIGATION =====
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function selectRole(role){
+  selectedRole=role;
+  const badge=document.getElementById('authRoleBadge');
+  badge.textContent=role==='driver'?'🚗 Haydovchi':'👤 Mijoz';
+  badge.className='auth-role-badge '+(role==='driver'?'arb-driver':'arb-client');
+  showPage('authPage');
+  goStep(1);
+}
+
+function goBack(){showPage('whoPage');}
+
+function showLogin(){
+  document.getElementById('loginModal').classList.add('on');
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('on');
+}
+
+// ===== AUTH: STEP 1 =====
+async function st1(){
+  const fn=document.getElementById('rFName').value.trim();
+  const ln=document.getElementById('rLName').value.trim();
+  const ph=document.getElementById('rPhone').value.trim();
+  const tg=document.getElementById('rTelegram').value.trim().replace('@','');
+  const err=document.getElementById('e1');
+
+  if(!fn||fn.length<2){showE(err,'❌ Ismni kiriting!');return;}
+  if(!ln||ln.length<2){showE(err,'❌ Familiyani kiriting!');return;}
+  if(!ph||ph.length<9){showE(err,'❌ Telefon raqamni to\'g\'ri kiriting!');return;}
+  if(!tg||tg.length<3){showE(err,'❌ Telegram username kiriting!');return;}
+  if(getUsers().find(u=>u.telegram===tg)){showE(err,'❌ Bu Telegram allaqachon ro\'yxatdan o\'tgan!');return;}
+
+  hideE(err);
+  setBL('b1','sp1','b1T',true,'YUBORILMOQDA...');
+
+  OTP=Math.floor(100000+Math.random()*900000).toString();
+  OE=tg; ON=fn; OPhone='+998'+ph;
+
+  try{
+    const res=await fetch('/.netlify/functions/send-otp',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:tg, code:OTP, name:fn+' '+ln})
+    });
+    const data=await res.json();
+
+    if(data.success){
+      document.getElementById('eSh').textContent='@'+tg+' (Telegram)';
+      goStep(2);startTimer(300);
+      setTimeout(()=>document.getElementById('o1').focus(),100);
+      showToast('✅ Kod @'+tg+' ga yuborildi!');
+    } else if(data.error==='not_started'){
+      showE(err,'❌ @'+tg+' botga /start yubormagan! Avval @Taxi1122OtpBot ga /start yozing.');
+    } else {
+      showE(err,'❌ Xatolik: '+(data.message||data.error||'Qayta urinib ko\'ring'));
+    }
+  }catch(ex){
+    showE(err,'❌ Server bilan bog\'lanib bo\'lmadi. Netlify ga joylanganmi?');
+    console.error(ex);
+  }finally{
+    setBL('b1','sp1','b1T',false,'DAVOM ETISH →');
+  }
+}
+
+// ===== AUTH: STEP 2 OTP =====
+function st2(){
+  const code=['o1','o2','o3','o4','o5','o6'].map(id=>document.getElementById(id).value).join('');
+  const err=document.getElementById('e2');
+  if(code.length<6){showE(err,'❌ 6 xonali kodni to\'liq kiriting!');return;}
+  if(code!==OTP){
+    showE(err,'❌ Kod xato!');
+    ['o1','o2','o3','o4','o5','o6'].forEach(id=>document.getElementById(id).classList.add('bad'));
+    setTimeout(()=>{['o1','o2','o3','o4','o5','o6'].forEach(id=>{document.getElementById(id).classList.remove('bad');document.getElementById(id).value='';});document.getElementById('o1').focus();},600);
+    return;
+  }
+  hideE(err);
+  ['o1','o2','o3','o4','o5','o6'].forEach(id=>document.getElementById(id).classList.add('ok'));
+  document.getElementById('ok2').classList.add('on');
+  document.getElementById('b2').disabled=true;
+  clearInterval(tInt);
+  setTimeout(()=>goStep(3),700);
+}
+
+// ===== AUTH: STEP 3 =====
+function st3(){
+  const fn=document.getElementById('rFName').value.trim();
+  const ln=document.getElementById('rLName').value.trim();
+  const p=document.getElementById('rP').value;
+  const p2=document.getElementById('rP2').value;
+  const err=document.getElementById('e3');
+  if(!p||p.length<6){showE(err,'❌ Parol kamida 6 belgi!');return;}
+  if(p!==p2){showE(err,'❌ Parollar mos kelmadi!');return;}
+  hideE(err);
+  const u={name:fn,lastName:ln,phone:OPhone,telegram:'@'+OE,email:'@'+OE,pass:p,role:selectedRole,trips:0,km:0,income:0,joinDate:new Date().toLocaleDateString('uz-UZ')};
+  saveUser(u);CU=u;
+  localStorage.setItem('t1122_session',JSON.stringify(u));
+  showToast('🚕 Xush kelibsiz, '+fn+'!');
+  setTimeout(enterApp,800);
+}
+
+// ===== LOGIN =====
+function doLogin(){
+  const v=document.getElementById('lE').value.trim();
+  const p=document.getElementById('lP').value;
+  const err=document.getElementById('lErr');
+  if(!v||!p){showE(err,'❌ Ma\'lumotlarni to\'ldiring!');return;}
+  setBL('lBtn','lSp','lBT',true,'TEKSHIRILMOQDA...');
+  setTimeout(()=>{
+    const u=getUsers().find(u=>(u.email===v||u.phone===v)&&u.pass===p);
+    setBL('lBtn','lSp','lBT',false,'KIRISH →');
+    if(!u){showE(err,'❌ Email yoki parol xato!');return;}
+    hideE(err);CU=u;
+    localStorage.setItem('t1122_session',JSON.stringify(u));
+    closeModal('loginModal');
+    showToast('🚕 Xush kelibsiz!');setTimeout(enterApp,700);
+  },600);
+}
+
+// ===== ENTER APP =====
+function enterApp(){
+  showPage('appPage');
+  updateUI();
+  generateHistory();
+  if(CU.role==='driver'){
+    document.getElementById('clientOrderView').style.display='none';
+    document.getElementById('driverOrderView').style.display='block';
+    document.getElementById('navDriver').style.display='flex';
+  } else {
+    document.getElementById('clientOrderView').style.display='block';
+    document.getElementById('driverOrderView').style.display='none';
+    document.getElementById('navDriver').style.display='none';
+  }
+}
+
+function updateUI(){
+  if(!CU)return;
+  const ini=CU.name.charAt(0);
+  document.getElementById('topAv').textContent=ini;
+  document.getElementById('profAv').textContent=ini;
+  document.getElementById('profName').textContent=CU.name+' '+CU.lastName;
+  document.getElementById('profRole').textContent=CU.role==='driver'?'🚗 Haydovchi':'👤 Mijoz';
+  document.getElementById('profTrips').textContent=CU.trips||0;
+  document.getElementById('profKm').textContent=CU.km||0;
+  if(CU.role==='driver'){
+    document.getElementById('profBalanceStat').style.display='block';
+    document.getElementById('profBalance').textContent=formatMoney(CU.income||0);
+    document.getElementById('todayIncome').textContent=formatMoney(Math.floor((CU.income||0)*0.15));
+    document.getElementById('todayTrips').textContent=Math.floor((CU.trips||0)*0.12);
+    document.getElementById('todayKm').textContent=Math.floor((CU.km||0)*0.1);
+    document.getElementById('monthIncome').textContent=formatMoney(CU.income||0);
+    document.getElementById('monthTrips').textContent=CU.trips||0;
+    document.getElementById('monthKm').textContent=CU.km||0;
+  }
+}
+
+// ===== MAP =====
+function toggleLive(){
+  const btn=document.getElementById('mapLiveBtn');
+  btn.classList.toggle('active');
+  showToast(btn.classList.contains('active')?'📍 Live tracking yoqildi':'📍 Live tracking o\'chirildi');
+}
+
+function centerMap(){
+  const loc=document.getElementById('myLoc');
+  loc.style.top='45%';loc.style.left='45%';
+  showToast('📍 Joylashuv yangilandi');
+}
+
+// Move my location slightly
+setInterval(()=>{
+  const loc=document.getElementById('myLoc');
+  if(!loc)return;
+  const t=parseFloat(loc.style.top)||45;
+  const l=parseFloat(loc.style.left)||45;
+  loc.style.top=(t+(Math.random()-0.5)*0.5)+'%';
+  loc.style.left=(l+(Math.random()-0.5)*0.5)+'%';
+},3000);
+
+// Move driver markers
+setInterval(()=>{
+  document.querySelectorAll('.driver-marker').forEach(m=>{
+    const t=parseFloat(m.style.top)||50;
+    const l=parseFloat(m.style.left)||50;
+    m.style.top=Math.max(10,Math.min(85,t+(Math.random()-0.5)*2))+'%';
+    m.style.left=Math.max(5,Math.min(90,l+(Math.random()-0.5)*2))+'%';
+  });
+},2000);
+
+// ===== TARIF =====
+function selectTarif(el,type){
+  document.querySelectorAll('.tarif-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedTarif=['economy','comfort','business'].indexOf(type);
+  calcPrice();
+}
+
+// ===== PRICE CALC =====
+function calcPrice(){
+  const to=document.getElementById('toAddr').value.trim();
+  if(!to){showToast('📍 Manzil kiriting!');return;}
+  // Simulate distance
+  const km=Math.round((3+Math.random()*15)*10)/10;
+  const mins=Math.round(km*3+Math.random()*5);
+  const base=BASE[selectedTarif];
+  const total=base+Math.round(km*KM_RATE[selectedTarif]);
+  document.getElementById('pricePreview').style.display='flex';
+  document.getElementById('ppPrice').textContent=formatMoney(total);
+  document.getElementById('ppDetail').textContent='Boshlang\'ich '+formatMoney(base)+' + '+formatMoney(KM_RATE[selectedTarif])+'/km';
+  document.getElementById('ppDist').textContent=km+' km';
+  document.getElementById('ppTime').textContent='~'+mins+' daqiqa';
+  document.getElementById('orderBtn').style.display='flex';
+  document.getElementById('calcBtn').style.display='none';
+}
+
+// ===== CALL TAXI =====
+function callTaxi(){
+  const to=document.getElementById('toAddr').value.trim();
+  if(!to){showToast('📍 Manzil kiriting!');return;}
+  showToast('🔍 Yaqin haydovchi qidirilmoqda...');
+  setTimeout(()=>{
+    showToast('✅ Haydovchi topildi! Jasur yaqinlashmoqda...');
+    document.getElementById('activeTripCard').style.display='block';
+    document.getElementById('orderSheet').style.display='none';
+    startTaximeter();
+    setTimeout(()=>{
+      document.getElementById('tripStatusText').textContent='Haydovchi yetib keldi!';
+      showToast('🚗 Haydovchi yetib keldi!');
+    },5000);
+  },3000);
+}
+
+// ===== TAXIMETER =====
+function startTaximeter(){
+  taxiSec=0;taxiKmVal=0;taxiWaitVal=0;
+  clearInterval(taxiInterval);
+  taxiInterval=setInterval(()=>{
+    taxiSec++;
+    // Update timer
+    const m=Math.floor(taxiSec/60).toString().padStart(2,'0');
+    const s=(taxiSec%60).toString().padStart(2,'0');
+    document.getElementById('taxiTimer').textContent=m+':'+s;
+    // Simulate movement
+    taxiKmVal+=0.02+Math.random()*0.03;
+    const spd=Math.round(30+Math.random()*40);
+    // Simulate occasional waiting
+    if(Math.random()<0.1){taxiWaitVal+=1;}
+    // Calculate price
+    const price=BASE[selectedTarif]+Math.round(taxiKmVal*KM_RATE[selectedTarif])+taxiWaitVal*WAIT_RATE[selectedTarif];
+    document.getElementById('taxiPrice').textContent=formatMoney(price).replace(' so\'m','');
+    document.getElementById('taxiKm').textContent=taxiKmVal.toFixed(1);
+    document.getElementById('taxiSpeed').textContent=spd;
+    document.getElementById('taxiWait').textContent=taxiWaitVal;
+    // Breakdown
+    const km2=taxiKmVal.toFixed(1);
+    document.getElementById('tbKm').textContent=km2;
+    document.getElementById('tbKmPrice').textContent=formatMoney(Math.round(taxiKmVal*KM_RATE[selectedTarif]));
+    document.getElementById('tbWait').textContent=taxiWaitVal;
+    document.getElementById('tbWaitPrice').textContent=formatMoney(taxiWaitVal*WAIT_RATE[selectedTarif]);
+  },1000);
+}
+
+function endTrip(){
+  clearInterval(taxiInterval);
+  const price=BASE[selectedTarif]+Math.round(taxiKmVal*KM_RATE[selectedTarif])+taxiWaitVal*WAIT_RATE[selectedTarif];
+  // Save to history
+  trips.unshift({
+    from:'Yunusobod, 19-kvartal',
+    to:document.getElementById('toAddr').value||'Noma\'lum manzil',
+    price,km:taxiKmVal.toFixed(1),
+    date:new Date().toLocaleString('uz-UZ'),
+    status:'done'
+  });
+  localStorage.setItem('t1122_trips_'+(CU?.email||''),JSON.stringify(trips));
+  showToast('✅ Trip yakunlandi! Narx: '+formatMoney(price));
+  document.getElementById('activeTripCard').style.display='none';
+  document.getElementById('orderSheet').style.display='block';
+  document.getElementById('toAddr').value='';
+  document.getElementById('pricePreview').style.display='none';
+  document.getElementById('orderBtn').style.display='none';
+  document.getElementById('calcBtn').style.display='flex';
+  renderHistory();
+  // Rating modal
+  setTimeout(()=>showToast('⭐ Haydovchini baholang!'),1000);
+}
+
+function cancelTrip(){
+  clearInterval(taxiInterval);
+  document.getElementById('activeTripCard').style.display='none';
+  document.getElementById('orderSheet').style.display='block';
+  showToast('❌ Trip bekor qilindi');
+}
+
+// ===== DRIVER ONLINE =====
+function toggleDriverOnline(){
+  driverOnline=!driverOnline;
+  const tog=document.getElementById('onlineToggle');
+  const dt=document.getElementById('driverToggle');
+  const txt=document.getElementById('driverStatusTxt');
+  const info=document.getElementById('driverOnlineInfo');
+  tog.classList.toggle('on',driverOnline);
+  dt.classList.toggle('online',driverOnline);
+  txt.textContent=driverOnline?'Online 🟢':'Offline ⚫';
+  info.textContent=driverOnline?'Buyurtmalar qabul qilinmoqda...':'Buyurtma qabul qilish uchun Online bo\'ling';
+  showToast(driverOnline?'🟢 Online! Buyurtmalar kutilmoqda...':'⚫ Offline rejim');
+  if(driverOnline){
+    // Simulate incoming order
+    setTimeout(()=>{
+      if(driverOnline)showOrderPopup();
+    },4000);
+  }
+}
+
+function showOrderPopup(){
+  // Faqat app ochiq va haydovchi online bo'lganda ko'rsatish
+  if(!CU||CU.role!=='driver'||!driverOnline)return;
+  if(!document.getElementById('appPage').classList.contains('on'))return;
+
+  const destinations=['Chilonzor bozori','Amir Temur maydoni','Chorsu','Yunusobod 14-kvartal','Sergeli tumani','Shayhontohur'];
+  const dest=destinations[Math.floor(Math.random()*destinations.length)];
+  const km=Math.round((2+Math.random()*10)*10)/10;
+  const price=formatMoney(BASE[0]+Math.round(km*KM_RATE[0]));
+  document.getElementById('popupToAddr').textContent=dest;
+  document.getElementById('popupDist').textContent=km+' km';
+  document.getElementById('popupPrice').textContent=price;
+  document.getElementById('popupTime').textContent=Math.round(km*3+3);
+  document.getElementById('orderPopup').classList.add('show');
+  let sec=15;
+  document.getElementById('opTimer').textContent=sec;
+  clearInterval(orderPopupTimer);
+  orderPopupTimer=setInterval(()=>{
+    sec--;
+    document.getElementById('opTimer').textContent=sec;
+    if(sec<=0){clearInterval(orderPopupTimer);rejectOrder();}
+  },1000);
+}
+
+function rejectOrder(){
+  clearInterval(orderPopupTimer);
+  const popup=document.getElementById('orderPopup');
+  popup.classList.remove('show');
+  setTimeout(()=>{popup.style.display='none';},400);
+  showToast('❌ Buyurtma rad etildi');
+  setTimeout(()=>{
+    if(driverOnline)showOrderPopup();
+  },6000);
+}
+
+function acceptOrder(){
+  clearInterval(orderPopupTimer);
+  const popup=document.getElementById('orderPopup');
+  popup.classList.remove('show');
+  setTimeout(()=>{popup.style.display='none';},400);
+  showToast('✅ Buyurtma qabul qilindi! Mijozga yaqinlashing.');
+  CU.trips=(CU.trips||0)+1;
+  CU.income=(CU.income||0)+25000;
+  updateUI();
+  setTimeout(()=>{
+    if(driverOnline)showOrderPopup();
+  },8000);
+}
+
+// ===== HISTORY =====
+function generateHistory(){
+  const saved=localStorage.getItem('t1122_trips_'+(CU?.email||''));
+  if(saved){trips=JSON.parse(saved);}
+  else{
+    trips=[
+      {from:'Yunusobod 19-kvartal',to:'Amir Temur maydoni',price:18000,km:'4.2',date:'2026-06-14 09:30',status:'done'},
+      {from:'Chilonzor',to:'Chorsu bozori',price:12000,km:'2.8',date:'2026-06-13 18:15',status:'done'},
+      {from:'Sergeli',to:'Yunusobod',price:22000,km:'7.1',date:'2026-06-13 12:00',status:'cancel'},
+      {from:'Mirobod',to:'Shayhontohur',price:9000,km:'2.1',date:'2026-06-12 16:45',status:'done'},
+    ];
+  }
+  renderHistory();
+}
+
+function renderHistory(){
+  document.getElementById('histList').innerHTML=trips.map(t=>`
+    <div class="hist-item">
+      <div class="hi-top">
+        <div class="hi-date">${t.date}</div>
+        <div class="hi-price">${formatMoney(t.price)}</div>
+      </div>
+      <div class="hi-route">
+        <div class="hi-addr"><div class="hi-dot f"></div>${t.from}</div>
+        <div class="hi-addr"><div class="hi-dot t"></div>${t.to}</div>
+      </div>
+      <div class="hi-footer">
+        <span class="hi-status ${t.status==='done'?'his-done':'his-cancel'}">${t.status==='done'?'✅ Yakunlandi':'❌ Bekor qilindi'}</span>
+        <span class="hi-km">📍 ${t.km} km</span>
+      </div>
+    </div>
+  `).join('') || '<div style="text-align:center;padding:32px;color:var(--muted)"><div style="font-size:48px;margin-bottom:10px">🚕</div>Hali sayohat yo\'q</div>';
+}
+
+// ===== PANEL NAV =====
+function showPanel(name){
+  const panels={map:'mapPanel',driver:'driverPanel',hist:'histPanel',profile:'profilePanel'};
+  const navs={map:'navMap',driver:'navDriver',hist:'navHist',profile:'navProfile'};
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.bi').forEach(b=>b.classList.remove('on'));
+  if(panels[name])document.getElementById(panels[name]).classList.add('on');
+  if(navs[name])document.getElementById(navs[name])?.classList.add('on');
+  if(name==='hist')renderHistory();
+}
+
+// ===== LOGOUT =====
+function doLogout(){
+  localStorage.removeItem('t1122_session');
+  CU=null;clearInterval(taxiInterval);clearInterval(orderPopupTimer);
+  driverOnline=false;
+  showPage('whoPage');
+  showToast('🚪 Chiqildi');
+}
+
+// ===== OTP HELPERS =====
+function oN(el,nx){el.value=el.value.replace(/\D/g,'');if(el.value&&nx)document.getElementById(nx).focus();const c=['o1','o2','o3','o4','o5','o6'].map(id=>document.getElementById(id).value).join('');if(c.length===6)setTimeout(st2,300);}
+function oB(e,el,pv){if(e.key==='Backspace'&&!el.value&&pv)document.getElementById(pv).focus();}
+function startTimer(s){clearInterval(tInt);document.getElementById('resB').disabled=true;document.getElementById('tTx').textContent=s+'s';tInt=setInterval(()=>{s--;document.getElementById('tTx').textContent=s+'s';if(s<=0){clearInterval(tInt);document.getElementById('resB').disabled=false;document.getElementById('tTx').textContent='—';}},1000);}
+async function resend(){
+  OTP=Math.floor(100000+Math.random()*900000).toString();
+  try{
+    const res=await fetch('/.netlify/functions/send-otp',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:OE, code:OTP, name:ON})
+    });
+    const data=await res.json();
+    if(data.success){
+      showToast('✅ Yangi kod @'+OE+' ga yuborildi!');
+      startTimer(300);
+      ['o1','o2','o3','o4','o5','o6'].forEach(id=>{document.getElementById(id).value='';document.getElementById(id).classList.remove('ok','bad');});
+      document.getElementById('o1').focus();
+    }else{
+      showToast('❌ Xatolik: '+(data.message||'Qayta urinib ko\'ring'));
+    }
+  }catch{showToast('❌ Server xatosi!');}
+}
+
+// ===== STEP NAV =====
+function goStep(n){['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).style.display=i===(n-1)?'block':'none');for(let i=1;i<=3;i++){const sn=document.getElementById('sn'+i),sl=document.getElementById('sl'+i),sb=document.getElementById('sb'+i);sn.className='sn'+(i<n?' ok':i===n?' cur':'');sn.textContent=i<n?'✓':i;if(sl)sl.className='sl'+(i<n?' ok':'');if(sb)sb.className='slab'+(i<n?' ok':i===n?' cur':'');}}
+
+// ===== VALIDATION =====
+function vN(el){el.classList.toggle('ok',el.value.trim().length>=2);el.classList.toggle('bad',el.value.length>0&&el.value.trim().length<2);}
+function vEm(el){const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);el.classList.toggle('ok',ok);el.classList.toggle('bad',el.value.length>0&&!ok);}
+function vP2(el){const p=document.getElementById('rP').value;el.classList.toggle('ok',el.value===p&&el.value.length>0);el.classList.toggle('bad',el.value.length>0&&el.value!==p);}
+function pwS(pw){let s=0;if(pw.length>=6)s++;if(pw.length>=10)s++;if(/[A-Z]/.test(pw)||/[0-9]/.test(pw))s++;if(/[^a-zA-Z0-9]/.test(pw))s++;const c=['','#ef4444','#f97316','#f59e0b','#10b981'],l=['','Zaif','O\'rtacha','Yaxshi','Kuchli 💪'];for(let i=1;i<=4;i++)document.getElementById('pw'+i).style.background=i<=s?c[s]:'var(--border2)';const lb=document.getElementById('pwL');lb.textContent=pw?l[s]:'';lb.style.color=c[s]||'var(--muted)';}
+
+// ===== UTILS =====
+function formatMoney(n){return n.toLocaleString('uz-UZ')+' so\'m';}
+function showE(el,msg){el.textContent=msg;el.classList.add('on');}
+function hideE(el){el.classList.remove('on');}
+function setBL(b,sp,t,load,txt){document.getElementById(b).disabled=load;document.getElementById(sp).style.display=load?'block':'none';document.getElementById(t).textContent=txt;}
+let tT;
+function showToast(msg){const el=document.getElementById('toastEl');el.textContent=msg;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),3000);}
+</script>
+</body>
+</html>
